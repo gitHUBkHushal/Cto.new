@@ -1,0 +1,21 @@
+{
+  "timestamp": "2025-11-03T17-45-38-443Z",
+  "url": "https://www.nexusprideit.co.in/",
+  "lighthouse": {
+    "performance": 0.6,
+    "accessibility": 0.84,
+    "bestPractices": 0.96,
+    "seo": 0.83
+  },
+  "psi": {
+    "performance": 0,
+    "loadingExperience": "unknown"
+  },
+  "axe": {
+    "violations": 7,
+    "critical": 1,
+    "serious": 1,
+    "moderate": 3,
+    "minor": 2
+  }
+}
