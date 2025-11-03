@@ -1,0 +1,16 @@
+{
+  "lighthouseResult": {
+    "lighthouseVersion": "N/A",
+    "requestedUrl": "https://www.nexusprideit.co.in/",
+    "finalUrl": "https://www.nexusprideit.co.in/",
+    "fetchTime": "2025-11-03T17:46:05.178Z",
+    "categories": {},
+    "audits": {}
+  },
+  "loadingExperience": {
+    "id": "loading-experience",
+    "metrics": {},
+    "overall_category": "unknown"
+  },
+  "originLoadingExperience": null
+}
