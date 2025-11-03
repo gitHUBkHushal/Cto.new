@@ -6,6 +6,11 @@ node_modules/
 dist/
 build/
 
+# TypeScript compiled files
+**/*.d.ts
+**/*.d.ts.map
+**/*.js.map
+
 # Environment variables
 .env
 .env.local
