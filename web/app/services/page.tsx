@@ -1,4 +1,6 @@
 import { Layout } from '@/components/layout'
+import { OptimizedImage } from '@/components/optimized-image'
+import { LazyHydration } from '@/components/lazy-hydration'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -9,19 +11,61 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <Layout>
-      <section className="py-20">
-        <div className="container">
+      <section className="relative py-20 overflow-hidden">
+        <div className="absolute inset-0">
+          <OptimizedImage
+            src="/images/hero-bg.jpg"
+            alt="Services background"
+            fill
+            className="object-cover opacity-5"
+            priority
+            sizes="100vw"
+          />
+        </div>
+        <div className="relative container">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Our Services
-            </h1>
+            <div className="text-center mb-12">
+              <OptimizedImage
+                src="/images/hero-illustration.svg"
+                alt="Services Illustration"
+                width={300}
+                height={200}
+                className="mx-auto mb-8"
+                priority
+                sizes="(max-width: 640px) 250px, 300px"
+              />
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                Our Services
+              </h1>
+              
+              <p className="text-xl text-gray-600 mb-12 max-w-3xl mx-auto">
+                Comprehensive solutions designed to address the unique challenges of engineering leadership 
+                and technical team management.
+              </p>
+            </div>
             
-            <p className="text-xl text-gray-600 mb-12">
-              Comprehensive solutions designed to address the unique challenges of engineering leadership 
-              and technical team management.
-            </p>
-            
-            <div className="space-y-12">
+            <LazyHydration fallback={
+              <div className="space-y-12">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="card p-8">
+                    <div className="flex items-start space-x-4">
+                      <div className="w-12 h-12 bg-gray-200 rounded-lg animate-pulse flex-shrink-0" />
+                      <div className="flex-1">
+                        <div className="h-6 bg-gray-200 rounded-lg w-3/4 mb-4 animate-pulse" />
+                        <div className="h-4 bg-gray-200 rounded-lg w-full mb-2 animate-pulse" />
+                        <div className="h-4 bg-gray-200 rounded-lg w-5/6 mb-4 animate-pulse" />
+                        <div className="space-y-2">
+                          {[1, 2, 3, 4].map((j) => (
+                            <div key={j} className="h-4 bg-gray-200 rounded-lg w-full animate-pulse" />
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            }>
+              <div className="space-y-12">
               {/* Consulting Services */}
               <div className="card p-8">
                 <div className="flex items-start space-x-4">
@@ -166,6 +210,7 @@ export default function ServicesPage() {
                 </div>
               </div>
             </div>
+            </LazyHydration>
             
             <div className="mt-16 text-center">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">
