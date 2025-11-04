@@ -27,17 +27,17 @@ export function Footer() {
               <h3 className="font-semibold text-text-primary mb-4">Product</h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/features" className="text-text-secondary hover:text-primary-600 transition-colors">
+                  <Link href="/features" className="text-text-secondary hover:text-brand transition-colors">
                     Features
                   </Link>
                 </li>
                 <li>
-                  <Link href="/pricing" className="text-text-secondary hover:text-primary-600 transition-colors">
+                  <Link href="/pricing" className="text-text-secondary hover:text-brand transition-colors">
                     Pricing
                   </Link>
                 </li>
                 <li>
-                  <Link href="/integrations" className="text-text-secondary hover:text-primary-600 transition-colors">
+                  <Link href="/integrations" className="text-text-secondary hover:text-brand transition-colors">
                     Integrations
                   </Link>
                 </li>
@@ -48,22 +48,22 @@ export function Footer() {
               <h3 className="font-semibold text-text-primary mb-4">Company</h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/about" className="text-text-secondary hover:text-primary-600 transition-colors">
+                  <Link href="/about" className="text-text-secondary hover:text-brand transition-colors">
                     About
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blog" className="text-text-secondary hover:text-primary-600 transition-colors">
+                  <Link href="/blog" className="text-text-secondary hover:text-brand transition-colors">
                     Blog
                   </Link>
                 </li>
                 <li>
-                  <Link href="/careers" className="text-text-secondary hover:text-primary-600 transition-colors">
+                  <Link href="/careers" className="text-text-secondary hover:text-brand transition-colors">
                     Careers
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="text-text-secondary hover:text-primary-600 transition-colors">
+                  <Link href="/contact" className="text-text-secondary hover:text-brand transition-colors">
                     Contact
                   </Link>
                 </li>
@@ -77,10 +77,10 @@ export function Footer() {
                 © 2024 CTO.new. All rights reserved.
               </p>
               <div className="flex items-center space-x-6 mt-4 md:mt-0">
-                <Link href="/privacy" className="text-text-tertiary hover:text-primary-600 text-sm transition-colors">
+                <Link href="/privacy" className="text-text-tertiary hover:text-brand text-sm transition-colors">
                   Privacy Policy
                 </Link>
-                <Link href="/terms" className="text-text-tertiary hover:text-primary-600 text-sm transition-colors">
+                <Link href="/terms" className="text-text-tertiary hover:text-brand text-sm transition-colors">
                   Terms of Service
                 </Link>
               </div>

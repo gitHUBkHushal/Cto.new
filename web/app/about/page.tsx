@@ -101,10 +101,10 @@ export default function AboutPage() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 mt-12">
-                <Button asChild>
+                <Button asChild variant="brand">
                   <Link href="/contact">Get Started</Link>
                 </Button>
-                <Button asChild variant="outline">
+                <Button asChild variant="brand-outline">
                   <Link href="/blog">Read Our Blog</Link>
                 </Button>
               </div>

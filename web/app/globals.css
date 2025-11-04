@@ -1,6 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@import './semantic-colors.css';
 
 @layer base {
   :root {
@@ -52,10 +53,19 @@
     --border-tertiary: 148 163 184;
     
     /* Semantic Colors */
-    --semantic-success: 34 197 94;
-    --semantic-warning: 245 158 11;
-    --semantic-error: 239 68 68;
-    --semantic-info: 59 130 246;
+    --semantic-success: 5 150 105;
+    --semantic-warning: 217 119 6;
+    --semantic-error: 220 38 38;
+    --semantic-info: 37 99 235;
+    
+    /* Brand Semantic Colors */
+    --brand-background: 37 99 235;
+    --brand-background-hover: 29 78 216;
+    --brand-background-light: 239 246 255;
+    --brand-text: 255 255 255;
+    --brand-text-muted: 255 255 255;
+    --brand-border: 29 78 216;
+    --brand-accent: 5 150 105;
     
     /* Typography */
     --font-sans: 'Inter', system-ui, sans-serif;
@@ -133,5 +143,44 @@
   /* Skip link for accessibility */
   .skip-link {
     @apply absolute -top-full left-0 bg-primary-600 text-text-inverse p-2 rounded-md focus:top-4 focus:left-4 z-50;
+  }
+  
+  /* Brand-specific utility classes */
+  .bg-brand {
+    background-color: rgb(var(--brand-background));
+  }
+  
+  .bg-brand-hover:hover {
+    background-color: rgb(var(--brand-background-hover));
+  }
+  
+  .bg-brand-light {
+    background-color: rgb(var(--brand-background-light));
+  }
+  
+  .text-brand {
+    color: rgb(var(--brand-text));
+  }
+  
+  .text-brand-muted {
+    color: rgb(var(--brand-text-muted));
+    opacity: 0.8;
+  }
+  
+  .border-brand {
+    border-color: rgb(var(--brand-border));
+  }
+  
+  .text-brand-accent {
+    color: rgb(var(--brand-accent));
+  }
+  
+  /* Button brand variants */
+  .btn-brand {
+    @apply bg-brand text-brand hover:bg-brand-hover focus:ring-brand;
+  }
+  
+  .btn-brand-outline {
+    @apply border border-brand text-brand bg-transparent hover:bg-brand-light focus:ring-brand;
   }
 }

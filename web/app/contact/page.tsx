@@ -44,11 +44,11 @@ export default function ContactPage() {
       <section className="py-20">
         <div className="container">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-text-primary mb-6">
               Get in Touch
             </h1>
             
-            <p className="text-xl text-gray-600 mb-12">
+            <p className="text-xl text-text-secondary mb-12">
               Ready to transform your engineering leadership? Let&apos;s discuss how CTO.new can help 
               you build better teams and drive technical excellence.
             </p>
@@ -58,27 +58,24 @@ export default function ContactPage() {
               <div>
                 {submitted ? (
                   <div className="card p-8 text-center">
-                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <span className="text-green-600 text-2xl">✓</span>
+                    <div className="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-4">
+                      <span className="text-brand text-2xl">✓</span>
                     </div>
-                    <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                    <h2 className="text-2xl font-semibold text-text-primary mb-4">
                       Thank You!
                     </h2>
-                    <p className="text-gray-600 mb-6">
+                    <p className="text-text-secondary mb-6">
                       We&apos;ve received your message and will get back to you within 24 hours.
                     </p>
-                    <button 
-                      onClick={() => setSubmitted(false)}
-                      className="btn btn-primary"
-                    >
+                    <Button onClick={() => setSubmitted(false)}>
                       Send Another Message
-                    </button>
+                    </Button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="card p-8">
                     <div className="space-y-6">
                       <div>
-                        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="name" className="block text-sm font-medium text-text-primary mb-2">
                           Name *
                         </label>
                         <input
@@ -94,7 +91,7 @@ export default function ContactPage() {
                       </div>
                       
                       <div>
-                        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="email" className="block text-sm font-medium text-text-primary mb-2">
                           Email *
                         </label>
                         <input
@@ -110,7 +107,7 @@ export default function ContactPage() {
                       </div>
                       
                       <div>
-                        <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="company" className="block text-sm font-medium text-text-primary mb-2">
                           Company
                         </label>
                         <input
@@ -125,7 +122,7 @@ export default function ContactPage() {
                       </div>
                       
                       <div>
-                        <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="message" className="block text-sm font-medium text-text-primary mb-2">
                           Message *
                         </label>
                         <textarea
@@ -140,13 +137,14 @@ export default function ContactPage() {
                         />
                       </div>
                       
-                      <button
+                      <Button
                         type="submit"
                         disabled={isSubmitting}
-                        className="btn btn-primary w-full"
+                        variant="brand"
+                        className="w-full"
                       >
                         {isSubmitting ? 'Sending...' : 'Send Message'}
-                      </button>
+                      </Button>
                     </div>
                   </form>
                 )}
@@ -155,55 +153,55 @@ export default function ContactPage() {
               {/* Contact Information */}
               <div className="space-y-8">
                 <div>
-                  <h2 className="text-2xl font-semibold text-gray-900 mb-6">
+                  <h2 className="text-2xl font-semibold text-text-primary mb-6">
                     Other Ways to Reach Us
                   </h2>
                   
                   <div className="space-y-6">
                     <div className="flex items-start space-x-4">
-                      <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span className="text-primary-600">📧</span>
+                      <div className="w-10 h-10 bg-brand-light rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span className="text-brand">📧</span>
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                        <p className="text-gray-600">hello@cto.new</p>
-                        <p className="text-sm text-gray-500">We&apos;ll respond within 24 hours</p>
+                        <h3 className="font-semibold text-text-primary mb-1">Email</h3>
+                        <p className="text-text-secondary">hello@cto.new</p>
+                        <p className="text-sm text-text-tertiary">We&apos;ll respond within 24 hours</p>
                       </div>
                     </div>
                     
                     <div className="flex items-start space-x-4">
-                      <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span className="text-primary-600">💬</span>
+                      <div className="w-10 h-10 bg-brand-light rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span className="text-brand">💬</span>
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Live Chat</h3>
-                        <p className="text-gray-600">Available Monday-Friday, 9am-5pm EST</p>
-                        <button className="text-primary-600 hover:text-primary-700 text-sm font-medium">
+                        <h3 className="font-semibold text-text-primary mb-1">Live Chat</h3>
+                        <p className="text-text-secondary">Available Monday-Friday, 9am-5pm EST</p>
+                        <Button variant="link" className="text-sm font-medium">
                           Start Chat →
-                        </button>
+                        </Button>
                       </div>
                     </div>
                     
                     <div className="flex items-start space-x-4">
-                      <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span className="text-primary-600">📅</span>
+                      <div className="w-10 h-10 bg-brand-light rounded-lg flex items-center justify-center flex-shrink-0">
+                        <span className="text-brand">📅</span>
                       </div>
                       <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Schedule a Demo</h3>
-                        <p className="text-gray-600">Book a 30-minute personalized walkthrough</p>
-                        <button className="text-primary-600 hover:text-primary-700 text-sm font-medium">
+                        <h3 className="font-semibold text-text-primary mb-1">Schedule a Demo</h3>
+                        <p className="text-text-secondary">Book a 30-minute personalized walkthrough</p>
+                        <Button variant="link" className="text-sm font-medium">
                           Book Demo →
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </div>
                 </div>
                 
-                <div className="card p-6 bg-primary-50 border-primary-200">
-                  <h3 className="font-semibold text-gray-900 mb-3">
+                <div className="card p-6 bg-brand-light border-brand">
+                  <h3 className="font-semibold text-text-primary mb-3">
                     Quick Response Guarantee
                   </h3>
-                  <p className="text-gray-600 text-sm">
+                  <p className="text-text-secondary text-sm">
                     We understand that engineering leadership challenges can&apos;t wait. 
                     That&apos;s why we guarantee a response to all inquiries within 24 hours, 
                     with most responses sent within 4 business hours.

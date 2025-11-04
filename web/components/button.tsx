@@ -12,6 +12,8 @@ const buttonVariants = cva(
         ghost: 'text-text-primary hover:bg-background-secondary hover:text-text-primary focus:ring-primary-500',
         link: 'text-primary-600 underline-offset-4 hover:underline focus:ring-primary-500',
         danger: 'bg-semantic-error text-text-inverse hover:bg-red-700 focus:ring-semantic-error',
+        brand: 'bg-brand text-brand hover:bg-brand-hover focus:ring-brand',
+        'brand-outline': 'border-brand text-brand bg-transparent hover:bg-brand-light focus:ring-brand',
       },
       size: {
         sm: 'h-9 px-3 text-xs',

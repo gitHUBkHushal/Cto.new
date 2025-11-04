@@ -20,9 +20,9 @@ export function Navigation() {
         <Link
           key={item.href}
           href={item.href}
-          className={`flex items-center space-x-2 text-sm font-medium transition-colors hover:text-primary-600 ${
+          className={`flex items-center space-x-2 text-sm font-medium transition-colors hover:text-brand ${
             pathname === item.href
-              ? 'text-primary-600'
+              ? 'text-brand'
               : 'text-text-secondary'
           }`}
         >

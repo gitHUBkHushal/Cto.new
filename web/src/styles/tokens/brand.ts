@@ -37,10 +37,22 @@ export const brandTokens = {
       900: '#18181b',
     },
     semantic: {
-      success: '#22c55e',
-      warning: '#f59e0b',
-      error: '#ef4444',
-      info: '#3b82f6',
+      success: '#059669', // Darker green for better contrast
+      warning: '#d97706', // Darker amber for better contrast
+      error: '#dc2626', // Darker red for better contrast
+      info: '#2563eb', // Match brand background
+    },
+    
+    // Brand-specific semantic tokens for consistent usage
+    brand: {
+      // Primary brand colors with accessible contrast
+      background: '#2563eb', // Darker brand blue for better contrast
+      backgroundHover: '#1d4ed8', // Even darker for hover states
+      backgroundLight: '#eff6ff', // Light version for subtle backgrounds
+      text: '#ffffff', // High contrast text on brand background
+      textMuted: 'rgba(255, 255, 255, 0.8)', // Muted text on brand background
+      border: '#1d4ed8', // Brand border color
+      accent: '#059669', // Use success green for accent
     },
     background: {
       primary: '#ffffff',
