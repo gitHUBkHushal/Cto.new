@@ -1,213 +1,201 @@
-'use client'
-
 import { Layout } from '@/components/layout'
-import { useState } from 'react'
+import { ContactForm } from '@/components/contact-form'
+import { Card, CardContent } from '@/components/ui/card'
 import { Metadata } from 'next'
+import { Mail, MessageCircle, Calendar, Clock, Shield, CheckCircle } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: 'Get in touch with CTO.new to transform your engineering leadership. Schedule a consultation or start a conversation with our expert team.',
+}
+
+const contactMethods = [
+  {
+    icon: <Mail className="w-6 h-6" />,
+    title: 'Email',
+    description: 'hello@cto.new',
+    subtext: 'We\'ll respond within 24 hours',
+    action: 'Send Email',
+    href: 'mailto:hello@cto.new'
+  },
+  {
+    icon: <MessageCircle className="w-6 h-6" />,
+    title: 'Live Chat',
+    description: 'Available Monday-Friday, 9am-5pm EST',
+    subtext: 'Get instant answers to your questions',
+    action: 'Start Chat',
+    href: '#chat'
+  },
+  {
+    icon: <Calendar className="w-6 h-6" />,
+    title: 'Schedule a Demo',
+    description: 'Book a 30-minute personalized walkthrough',
+    subtext: 'See CTO.new in action with your team',
+    action: 'Book Demo',
+    href: '#demo'
+  }
+]
+
+const benefits = [
+  {
+    icon: <Clock className="w-5 h-5" />,
+    title: 'Quick Response',
+    description: 'Guaranteed response within 24 hours, with most inquiries answered within 4 business hours.'
+  },
+  {
+    icon: <Shield className="w-5 h-5" />,
+    title: 'Expert Guidance',
+    description: 'Work with experienced engineering leaders who understand your challenges and goals.'
+  },
+  {
+    icon: <CheckCircle className="w-5 h-5" />,
+    title: 'Customized Solutions',
+    description: 'Receive personalized recommendations tailored to your specific organizational needs.'
+  }
+]
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    message: ''
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }))
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    setSubmitted(true)
-    setIsSubmitting(false)
-    setFormData({ name: '', email: '', company: '', message: '' })
-  }
-
   return (
     <Layout>
-      <section className="py-20">
-        <div className="container">
-          <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-              Get in Touch
-            </h1>
-            
-            <p className="text-xl text-gray-600 mb-12">
-              Ready to transform your engineering leadership? Let&apos;s discuss how CTO.new can help 
-              you build better teams and drive technical excellence.
-            </p>
-            
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <main id="main-content">
+        {/* Hero Section */}
+        <section className="section bg-gradient-to-br from-primary-50 to-white">
+          <div className="container-narrow">
+            <div className="text-center space-y-6">
+              <h1 className="heading-1 text-balance">
+                Get in Touch
+              </h1>
+              <p className="text-large text-gray-600 text-pretty max-w-3xl mx-auto">
+                Ready to transform your engineering leadership? Let&apos;s discuss how CTO.new can help 
+                you build better teams and drive technical excellence.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact Form and Info */}
+        <section className="section">
+          <div className="container">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
               {/* Contact Form */}
               <div>
-                {submitted ? (
-                  <div className="card p-8 text-center">
-                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <span className="text-green-600 text-2xl">✓</span>
-                    </div>
-                    <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-                      Thank You!
-                    </h2>
-                    <p className="text-gray-600 mb-6">
-                      We&apos;ve received your message and will get back to you within 24 hours.
-                    </p>
-                    <button 
-                      onClick={() => setSubmitted(false)}
-                      className="btn btn-primary"
-                    >
-                      Send Another Message
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="card p-8">
-                    <div className="space-y-6">
-                      <div>
-                        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                          Name *
-                        </label>
-                        <input
-                          type="text"
-                          id="name"
-                          name="name"
-                          required
-                          value={formData.name}
-                          onChange={handleChange}
-                          className="input"
-                          placeholder="Your full name"
-                        />
-                      </div>
-                      
-                      <div>
-                        <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                          Email *
-                        </label>
-                        <input
-                          type="email"
-                          id="email"
-                          name="email"
-                          required
-                          value={formData.email}
-                          onChange={handleChange}
-                          className="input"
-                          placeholder="your@email.com"
-                        />
-                      </div>
-                      
-                      <div>
-                        <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
-                          Company
-                        </label>
-                        <input
-                          type="text"
-                          id="company"
-                          name="company"
-                          value={formData.company}
-                          onChange={handleChange}
-                          className="input"
-                          placeholder="Your company name"
-                        />
-                      </div>
-                      
-                      <div>
-                        <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                          Message *
-                        </label>
-                        <textarea
-                          id="message"
-                          name="message"
-                          required
-                          rows={6}
-                          value={formData.message}
-                          onChange={handleChange}
-                          className="input resize-none"
-                          placeholder="Tell us about your challenges and goals..."
-                        />
-                      </div>
-                      
-                      <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="btn btn-primary w-full"
-                      >
-                        {isSubmitting ? 'Sending...' : 'Send Message'}
-                      </button>
-                    </div>
-                  </form>
-                )}
+                <ContactForm />
               </div>
               
               {/* Contact Information */}
               <div className="space-y-8">
                 <div>
-                  <h2 className="text-2xl font-semibold text-gray-900 mb-6">
+                  <h2 className="heading-4 mb-8">
                     Other Ways to Reach Us
                   </h2>
                   
                   <div className="space-y-6">
-                    <div className="flex items-start space-x-4">
-                      <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span className="text-primary-600">📧</span>
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
-                        <p className="text-gray-600">hello@cto.new</p>
-                        <p className="text-sm text-gray-500">We&apos;ll respond within 24 hours</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-start space-x-4">
-                      <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span className="text-primary-600">💬</span>
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Live Chat</h3>
-                        <p className="text-gray-600">Available Monday-Friday, 9am-5pm EST</p>
-                        <button className="text-primary-600 hover:text-primary-700 text-sm font-medium">
-                          Start Chat →
-                        </button>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-start space-x-4">
-                      <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <span className="text-primary-600">📅</span>
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-gray-900 mb-1">Schedule a Demo</h3>
-                        <p className="text-gray-600">Book a 30-minute personalized walkthrough</p>
-                        <button className="text-primary-600 hover:text-primary-700 text-sm font-medium">
-                          Book Demo →
-                        </button>
-                      </div>
-                    </div>
+                    {contactMethods.map((method, index) => (
+                      <Card key={index} className="border-0 shadow-lg card-hover">
+                        <CardContent className="p-6">
+                          <div className="flex items-start space-x-4">
+                            <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0 text-primary-600">
+                              {method.icon}
+                            </div>
+                            <div className="flex-1">
+                              <h3 className="heading-6 mb-2">{method.title}</h3>
+                              <p className="text-gray-900 font-medium mb-1">
+                                {method.description}
+                              </p>
+                              <p className="text-gray-600 text-sm mb-4">
+                                {method.subtext}
+                              </p>
+                              <a 
+                                href={method.href}
+                                className="link text-sm font-medium inline-flex items-center"
+                              >
+                                {method.action}
+                                <span className="ml-1">→</span>
+                              </a>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
                   </div>
                 </div>
                 
-                <div className="card p-6 bg-primary-50 border-primary-200">
-                  <h3 className="font-semibold text-gray-900 mb-3">
-                    Quick Response Guarantee
-                  </h3>
-                  <p className="text-gray-600 text-sm">
-                    We understand that engineering leadership challenges can&apos;t wait. 
-                    That&apos;s why we guarantee a response to all inquiries within 24 hours, 
-                    with most responses sent within 4 business hours.
-                  </p>
-                </div>
+                {/* Benefits Card */}
+                <Card className="border-0 shadow-lg bg-primary-50">
+                  <CardContent className="p-8">
+                    <h3 className="heading-5 mb-6 text-primary-900">
+                      Why Choose CTO.new?
+                    </h3>
+                    <div className="space-y-4">
+                      {benefits.map((benefit, index) => (
+                        <div key={index} className="flex items-start space-x-3">
+                          <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center flex-shrink-0 text-white">
+                            {benefit.icon}
+                          </div>
+                          <div>
+                            <h4 className="font-semibold text-primary-900 mb-1">
+                              {benefit.title}
+                            </h4>
+                            <p className="text-primary-700 text-sm leading-relaxed">
+                              {benefit.description}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="section bg-gray-50">
+          <div className="container-narrow">
+            <div className="text-center mb-16">
+              <h2 className="heading-3 mb-6">
+                Frequently Asked Questions
+              </h2>
+              <p className="text-large text-gray-600">
+                Get answers to common questions about our services and platform
+              </p>
+            </div>
+            
+            <div className="space-y-6 max-w-3xl mx-auto">
+              {[
+                {
+                  question: 'How quickly can I expect a response?',
+                  answer: 'We guarantee a response within 24 hours for all inquiries. Most emails are answered within 4 business hours during weekdays.'
+                },
+                {
+                  question: 'Do you offer customized solutions?',
+                  answer: 'Yes, all our services are tailored to your specific organizational context, challenges, and goals. We start with a discovery phase to understand your unique needs.'
+                },
+                {
+                  question: 'What industries do you work with?',
+                  answer: 'We work with engineering organizations across all industries, from startups to Fortune 500 companies. Our expertise is in engineering leadership and technical strategy, which applies universally.'
+                },
+                {
+                  question: 'How do I get started?',
+                  answer: 'The best way to get started is to fill out the contact form or schedule a free consultation. We\'ll discuss your needs and recommend the best approach.'
+                }
+              ].map((faq, index) => (
+                <Card key={index} className="border-0 shadow-sm">
+                  <CardContent className="p-6">
+                    <h3 className="heading-6 mb-3 text-primary-900">
+                      {faq.question}
+                    </h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
     </Layout>
   )
 }
