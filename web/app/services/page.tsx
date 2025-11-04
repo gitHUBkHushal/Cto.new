@@ -1,5 +1,7 @@
 import { Layout } from '@/components/layout'
+import { Button } from '@/components/button'
 import { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -12,11 +14,11 @@ export default function ServicesPage() {
       <section className="py-20">
         <div className="container">
           <div className="max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-text-primary mb-6">
               Our Services
             </h1>
             
-            <p className="text-xl text-gray-600 mb-12">
+            <p className="text-xl text-text-secondary mb-12 leading-relaxed">
               Comprehensive solutions designed to address the unique challenges of engineering leadership 
               and technical team management.
             </p>
@@ -29,14 +31,14 @@ export default function ServicesPage() {
                     <span className="text-primary-600 text-xl">🎯</span>
                   </div>
                   <div className="flex-1">
-                    <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                    <h2 className="text-2xl font-semibold text-text-primary mb-4">
                       Engineering Leadership Consulting
                     </h2>
-                    <p className="text-gray-600 mb-4">
+                    <p className="text-text-secondary mb-4 leading-relaxed">
                       Strategic guidance for CTOs and VPs of Engineering navigating complex organizational challenges, 
                       team scaling, and technical transformation initiatives.
                     </p>
-                    <ul className="space-y-2 text-gray-600">
+                    <ul className="space-y-2 text-text-secondary">
                       <li className="flex items-center space-x-2">
                         <span className="text-primary-600">•</span>
                         <span>Organizational design and team structure optimization</span>

@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
-
-const inter = Inter({ subsets: ['latin'] })
+import { inter } from '@/lib/fonts'
 
 export const metadata: Metadata = {
   title: {
@@ -30,12 +28,21 @@ export const metadata: Metadata = {
     title: 'CTO.new - Engineering Leadership Platform',
     description: 'Modern platform for engineering leadership, team management, and technical strategy',
     siteName: 'CTO.new',
+    images: [
+      {
+        url: '/brand/imagery/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'CTO.new - Engineering Leadership Platform',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'CTO.new - Engineering Leadership Platform',
     description: 'Modern platform for engineering leadership, team management, and technical strategy',
     creator: '@ctonew',
+    images: ['/brand/imagery/twitter-image.jpg'],
   },
   robots: {
     index: true,
@@ -48,6 +55,17 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  icons: {
+    icon: [
+      { url: '/brand/favicons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/brand/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/favicons/favicon.ico', sizes: 'any' },
+    ],
+    apple: [
+      { url: '/brand/favicons/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
+  manifest: '/manifest.json',
 }
 
 export default function RootLayout({

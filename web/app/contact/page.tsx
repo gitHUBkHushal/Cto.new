@@ -1,8 +1,14 @@
 'use client'
 
 import { Layout } from '@/components/layout'
+import { Button } from '@/components/button'
 import { useState } from 'react'
 import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'Contact',
+  description: 'Get in touch with the CTO.new team to discuss your engineering leadership needs.',
+}
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
